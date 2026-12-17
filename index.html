@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Environnement ESME</title>
-<meta name="claude:search" content="Portail futuriste qui rassemble tout l'environnement numérique d'ESME : ERP, CRM, outils de conception pédagogique, outils de réponse aux appels d'offres, site internet et outils de collaboration. On y cherche un outil, on filtre par domaine via une carte orbitale et on ouvre chaque application. Fond bleu nuit, réseau de particules animé, accents framboise, cartes en verre dépoli.">
+<meta name="claude:search" content="Portail futuriste qui rassemble tout l'environnement numérique d'ESME : ERP Queoval, CRM Eudonet, outils de conception pédagogique, outils de réponse aux appels d'offres, site internet et outils de collaboration. On y cherche un outil, on filtre par domaine via une carte orbitale et on ouvre chaque application. Fond bleu nuit, réseau de particules animé, accents framboise, cartes en verre dépoli.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -154,7 +154,7 @@ footer{max-width:1240px;margin:60px auto 0;padding:24px 20px 40px;border-top:1px
     <div>
       <div class="status"><i></i>Tous les outils ESME au même endroit</div>
       <h1>Votre environnement ESME, <em>en un seul portail</em></h1>
-      <p class="lead">ERP, CRM, conception pédagogique, réponse aux appels d'offres, site internet et collaboration : chaque outil de l'équipe, accessible en un clic.</p>
+      <p class="lead">Queoval, Eudonet, conception pédagogique, ESME AO, site esme.fr et collaboration : chaque outil de l'équipe, accessible en un clic.</p>
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Chercher un outil, un usage, un mot-clé…" aria-label="Chercher un outil" autocomplete="off">
@@ -169,7 +169,7 @@ footer{max-width:1240px;margin:60px auto 0;padding:24px 20px 40px;border-top:1px
     <div class="chips" id="chips" role="toolbar" aria-label="Filtrer par domaine"></div>
     <div id="doms"></div>
     <div class="empty" id="empty">Aucun outil ne correspond à cette recherche.</div>
-    <p class="note">Liens et noms d'outils d'exemple : remplacez-les par vos outils réels dans le tableau <code>DOMAINES</code> en bas du fichier.</p>
+    <p class="note">Les cartes marquées « lien à configurer » sont des exemples : ajoutez leur lien dans le tableau <code>DOMAINES</code> en bas du fichier.</p>
   </div>
 
   <div class="flow" id="parcours">
@@ -194,7 +194,7 @@ const DOMAINES = [
    desc:'Le socle administratif : inscriptions, conventions, facturation, finances et planification.',
    icon:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/>',
    outils:[
-    {n:'ERP ESME', s:'Gestion intégrée', d:'Dossiers stagiaires, conventions de formation, facturation et suivi financier.', t:['Facturation','Conventions','Finance'], u:'#'},
+    {n:'Queoval', s:'ERP · Applimétier', d:'Dossiers stagiaires, conventions de formation, facturation et suivi financier.', t:['Facturation','Conventions','Finance'], u:'https://applimetier.com/login/#/login-queoval'},
     {n:'Planning & salles', s:'Ressources', d:'Calendrier des sessions, réservation des salles et affectation des intervenants.', t:['Sessions','Intervenants'], u:'#'},
     {n:'Pilotage & KPI', s:'Tableaux de bord', d:'Indicateurs de remplissage, chiffre d\'affaires et satisfaction par programme.', t:['Reporting','BI'], u:'#'}
    ]},
@@ -202,7 +202,7 @@ const DOMAINES = [
    desc:'Prospects, entreprises clientes, candidats et campagnes : toute la relation au même endroit.',
    icon:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14c2 .7 3 2.8 3 6"/>',
    outils:[
-    {n:'CRM ESME', s:'Relation client', d:'Fiches entreprises et contacts, opportunités B2B, pipeline commercial et historique des échanges.', t:['Pipeline','B2B','Leads'], u:'#'},
+    {n:'Eudonet', s:'CRM', d:'Fiches entreprises et contacts, opportunités B2B, pipeline commercial et historique des échanges.', t:['Pipeline','B2B','Leads'], u:'https://cloud3.eudonet.com/app/'},
     {n:'Campagnes & emailing', s:'Marketing automation', d:'Newsletters, relances candidats et séquences automatisées par programme.', t:['Emailing','Automatisation'], u:'#'},
     {n:'Admissions', s:'Candidatures', d:'Suivi des candidatures, entretiens et décisions d\'admission.', t:['Candidats','Entretiens'], u:'#'}
    ]},
@@ -210,7 +210,7 @@ const DOMAINES = [
    desc:'Concevoir, produire et diffuser des parcours de formation de qualité.',
    icon:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>',
    outils:[
-    {n:'Studio de conception', s:'Ingénierie pédagogique', d:'Référentiels de compétences, objectifs, scénarios et syllabus des programmes.', t:['Syllabus','Compétences'], u:'#'},
+    {n:'Conception', s:'Ingénierie pédagogique', d:'Référentiels de compétences, objectifs, scénarios et syllabus des programmes.', t:['Syllabus','Compétences'], u:'#'},
     {n:'Plateforme e-learning', s:'LMS', d:'Modules en ligne, classes virtuelles et suivi de progression des apprenants.', t:['LMS','Blended'], u:'#'},
     {n:'Création de contenus', s:'Auteur multimédia', d:'Modules interactifs, vidéos, quiz et supports aux couleurs ESME.', t:['Rapid learning','Vidéo'], u:'#'},
     {n:'Évaluation & qualité', s:'Qualiopi', d:'Questionnaires de satisfaction, évaluations des acquis et preuves qualité.', t:['Qualiopi','Satisfaction'], u:'#'}
@@ -219,8 +219,8 @@ const DOMAINES = [
    desc:'Repérer les marchés, monter les dossiers et déposer des réponses gagnantes.',
    icon:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
    outils:[
+    {n:'ESME AO', s:'Réponse aux appels d\'offres', d:'Analyse des appels d\'offres, rédaction assistée des mémoires techniques et visuels à la charte.', t:['Mémoire','IA'], u:'https://esme-ao-esme-exed.vercel.app/'},
     {n:'Veille marchés', s:'Détection', d:'Alertes sur les appels d\'offres formation publics et privés qui correspondent à nos expertises.', t:['Veille','Alertes'], u:'#'},
-    {n:'Atelier mémoire technique', s:'Rédaction assistée', d:'Trames, blocs de contenu réutilisables et visuels à la charte pour les mémoires techniques.', t:['Mémoire','IA'], u:'#'},
     {n:'Bibliothèque de références', s:'Pièces & preuves', d:'Références clients, CV des intervenants, attestations et pièces administratives à jour.', t:['CV','Références','DC1/DC2'], u:'#'},
     {n:'Suivi des réponses', s:'Pipeline AO', d:'Calendrier des échéances, go / no-go, dépôts et résultats.', t:['Échéances','Go / no-go'], u:'#'}
    ]},
@@ -228,7 +228,7 @@ const DOMAINES = [
    desc:'Notre vitrine en ligne, son administration et sa visibilité.',
    icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
    outils:[
-    {n:'Site ESME Executive Education', s:'Site public', d:'Catalogue des formations, pages programmes et formulaires de contact.', t:['Catalogue','Vitrine'], u:'#'},
+    {n:'Site ESME Executive Education', s:'esme.fr', d:'Catalogue des formations, pages programmes et formulaires de contact.', t:['Catalogue','Vitrine'], u:'https://www.esme.fr/executive-education/'},
     {n:'Back-office CMS', s:'Administration', d:'Mise à jour des pages, des fiches formations et des actualités.', t:['CMS','Contenus'], u:'#'},
     {n:'Audience & SEO', s:'Analytics', d:'Trafic, conversions et positionnement dans les moteurs de recherche.', t:['SEO','Analytics'], u:'#'},
     {n:'Réseaux sociaux', s:'Social media', d:'Publication et suivi LinkedIn, planning éditorial.', t:['LinkedIn','Éditorial'], u:'#'}
