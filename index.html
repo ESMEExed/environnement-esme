@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Environnement ESME</title>
-<meta name="claude:search" content="Portail futuriste qui rassemble tout l'environnement numérique d'ESME : ERP Queoval, CRM Eudonet, outils de conception pédagogique, outils de réponse aux appels d'offres et site internet. On y cherche un outil, on filtre par domaine via une carte orbitale et on ouvre chaque application. Fond bleu nuit, réseau de particules animé, accents framboise, cartes en verre dépoli.">
+<meta name="claude:search" content="Portail futuriste qui rassemble tout l'environnement numérique d'ESME : ERP Queoval, CRM Eudonet, outils de conception pédagogique, outils de réponse aux appels d'offres et site internet. On y cherche un outil, on ouvre chaque application depuis une carte orbitale, le menu ou les cartes. Fond bleu nuit, réseau de particules animé, accents framboise, cartes en verre dépoli.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -70,7 +70,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--ciel),var(--rose)
 .core{position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-align:center;
   background:radial-gradient(circle at 35% 30%,#3b6fd0,var(--bleu) 45%,var(--marine));box-shadow:0 0 0 10px rgba(23,66,144,.25),0 0 60px rgba(23,66,144,.9),0 0 120px rgba(235,99,160,.35);font-weight:800;font-size:clamp(18px,2.4vw,26px);line-height:1.05}
 .core small{display:block;font-weight:500;font-size:12px;color:var(--ciel);margin-top:4px}
-.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink);font:600 13px/1.2 "Kumbh Sans",sans-serif;cursor:pointer;padding:4px;min-width:44px;min-height:44px;border-radius:12px}
+.node{text-decoration:none;position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--ink);font:600 13px/1.2 "Kumbh Sans",sans-serif;cursor:pointer;padding:4px;min-width:44px;min-height:44px;border-radius:12px}
 .node .dot{width:clamp(46px,6vw,60px);aspect-ratio:1;border-radius:16px;display:grid;place-items:center;background:rgba(7,12,34,.85);border:1px solid var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 60%,transparent);transition:transform .25s,box-shadow .25s}
 .node .dot svg{width:46%;height:46%;stroke:var(--c);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .node:hover .dot,.node:focus-visible .dot,.node.on .dot{transform:scale(1.12);box-shadow:0 0 34px var(--c);background:color-mix(in srgb,var(--c) 22%,#070c22)}
@@ -124,7 +124,8 @@ mark{background:rgba(235,99,160,.35);color:inherit;border-radius:3px}
 .flowbox h2{margin-bottom:6px}
 .flowbox>p{color:var(--mute);margin:0 0 24px;max-width:70ch}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;counter-reset:s}
-.step{position:relative;padding:16px;border-radius:14px;background:rgba(7,12,34,.6);border:1px solid var(--line)}
+.step{text-decoration:none;display:block;transition:border-color .2s,transform .2s;position:relative;padding:16px;border-radius:14px;background:rgba(7,12,34,.6);border:1px solid var(--line)}
+.step:hover,.step:focus-visible{border-color:var(--fram);transform:translateY(-3px);outline:none}
 .step b{display:block;font-size:16px;margin-bottom:4px}
 .step span{font-size:14px;color:var(--mute)}
 .step small{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--rose)}
@@ -170,7 +171,6 @@ footer{max-width:1240px;margin:60px auto 0;padding:24px 20px 40px;border-top:1px
   </div>
 
   <div class="wrap">
-    <div class="chips" id="chips" role="toolbar" aria-label="Filtrer par domaine"></div>
     <div id="doms"></div>
     <div class="empty" id="empty">Aucun outil ne correspond à cette recherche.</div>
   </div>
@@ -239,12 +239,11 @@ const ini=n=>n.replace(/[^A-Za-zÀ-ÿ ]/g,' ').split(/\s+/).filter(w=>w.length>2
 const svgI=p=>`<svg viewBox="0 0 24 24">${p}</svg>`;
 const total=DOMAINES.reduce((a,d)=>a+d.outils.length,0);
 let filtre='all', terme='';
-try{filtre=localStorage.getItem('esme-filtre')||'all'}catch(e){}
-if(!DOMAINES.some(d=>d.id===filtre))filtre='all';
+const url=d=>esc(d.outils[0].u);
 
-$('#nav').innerHTML=DOMAINES.map(d=>`<a href="#${d.id}">${esc(d.nom)}</a>`).join('');
+$('#nav').innerHTML=DOMAINES.map(d=>`<a href="${url(d)}" target="_blank" rel="noopener" title="Ouvrir ${esc(d.outils[0].n)}">${esc(d.nom)}</a>`).join('');
 $('#stats').innerHTML=[[total,'outils ESME']].map(([n,l])=>`<div><b data-n="${n}">0</b><span>${l}</span></div>`).join('');
-$('#steps').innerHTML=PARCOURS.map(([t,s,id])=>{const d=DOMAINES.find(x=>x.id===id);return `<div class="step"><div class="bar2"></div><b>${esc(t)}</b><span>${esc(s)}</span><br><small style="color:${d.c}">${esc(d.titre)}</small></div>`}).join('');
+$('#steps').innerHTML=PARCOURS.map(([t,s,id])=>{const d=DOMAINES.find(x=>x.id===id);return `<a class="step" href="${esc(d.outils[0].u)}" target="_blank" rel="noopener"><div class="bar2"></div><b>${esc(t)}</b><span>${esc(s)}</span><br><small style="color:${d.c}">Ouvrir ${esc(d.outils[0].n)} →</small></a>`}).join('');
 $('#year').textContent=new Date().getFullYear();
 
 /* orbite */
@@ -256,9 +255,9 @@ $('#orbit').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">
   ${pos.map(([x,y],i)=>`<line class="link" x1="50" y1="50" x2="${x}" y2="${y}"/><circle class="pulse" r=".9"><animateMotion dur="${2.4+i*.35}s" repeatCount="indefinite" path="M50,50 L${x},${y}"/></circle>`).join('')}
 </svg>
 <div class="core">ESME<small>${total} outils</small></div>
-${DOMAINES.map((d,i)=>`<button class="node" data-id="${d.id}" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--c:${d.c}" aria-label="Filtrer : ${esc(d.titre)}"><span class="dot">${svgI(d.icon)}</span><span class="l">${esc(d.nom)}</span></button>`).join('')}`;
+${DOMAINES.map((d,i)=>`<a class="node" href="${url(d)}" target="_blank" rel="noopener" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--c:${d.c}" aria-label="Ouvrir ${esc(d.outils[0].n)}"><span class="dot">${svgI(d.icon)}</span><span class="l">${esc(d.nom)}</span></a>`).join('')}`;
 
-$('#chips').innerHTML=`<button class="chip" data-id="all" aria-pressed="false">Tout l'environnement</button>`+DOMAINES.map(d=>`<button class="chip" data-id="${d.id}" style="--c:${d.c}" aria-pressed="false"><i></i>${esc(d.titre)}</button>`).join('');
+
 
 const hl=(s)=>{const e=esc(s);if(!terme)return e;const t=esc(terme).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp(t,'gi'),m=>`<mark>${m}</mark>`)};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -282,10 +281,6 @@ function render(){
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===filtre));
   document.querySelectorAll('.node').forEach(b=>b.classList.toggle('on',b.dataset.id===filtre));
 }
-function setF(id){filtre=(filtre===id&&id!=='all')?'all':id;try{localStorage.setItem('esme-filtre',filtre)}catch(e){}render()}
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setF(b.dataset.id)});
-$('#orbit').addEventListener('click',e=>{const b=e.target.closest('.node');if(b){setF(b.dataset.id);$('#chips').scrollIntoView({behavior:'smooth'})}});
-$('#nav').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&filtre!=='all'){filtre='all';render()}});
 $('#q').addEventListener('input',e=>{terme=e.target.value;render()});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#q').focus()}if(e.key==='Escape'&&document.activeElement===$('#q')){$('#q').value='';terme='';render()}});
 render();
