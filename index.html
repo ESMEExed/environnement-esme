@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Environnement ESME</title>
-<meta name="claude:search" content="Portail interne futuriste pour les salariés d'ESME Executive Education, à la charte ESME, qui rassemble leurs outils de travail : ERP Queoval, CRM Eudonet, outil de conception pédagogique, ESME AO pour les appels d'offres et site esme.fr. On ouvre chaque outil depuis une carte orbitale de l'écosystème, le menu ou des cartes en verre. Fond bleu ESME et marine, réseau de particules animé, grille en perspective et formes framboise.">
+<meta name="claude:search" content="Portail interne futuriste pour les salariés d'ESME Executive Education, à la charte ESME, qui rassemble leurs outils de travail : ERP Queoval, CRM Eudonet, outil de conception pédagogique, ESME AO pour les appels d'offres et site esme.fr. Au centre, un schéma interactif en orbite présente chaque outil au survol ou au toucher, avec une fiche et un bouton pour l'ouvrir ; le menu et des cartes en verre ouvrent aussi les outils. Fond bleu ESME et marine, réseau de particules animé, grille en perspective et formes framboise.">
 <link rel="icon" href="logo-esme-exed.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,11 +71,10 @@ h1 em{font-style:normal;color:var(--fram);text-shadow:0 0 28px rgba(235,99,160,.
 .g{position:absolute;pointer-events:none;z-index:1}
 .g-rond{width:220px;height:220px;border-radius:50%;background:var(--fram);right:-90px;top:-80px;box-shadow:0 0 80px rgba(235,99,160,.6)}
 .g-tri{width:0;height:0;border-left:80px solid transparent;border-right:80px solid transparent;border-bottom:136px solid var(--fram);left:-90px;bottom:-80px;transform:rotate(18deg);filter:drop-shadow(0 0 30px rgba(235,99,160,.55))}
-.g-chev{left:47%;bottom:14px;font:800 110px/1 "Kumbh Sans",sans-serif;color:#fff;text-shadow:0 0 30px rgba(255,255,255,.4)}
+.g-chev{left:3%;top:42%;font:800 110px/1 "Kumbh Sans",sans-serif;color:#fff;text-shadow:0 0 30px rgba(255,255,255,.4)}
 
 /* écosystème en orbite */
-.eco{position:relative;aspect-ratio:1;width:100%;max-width:510px;justify-self:center}
-.eco>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
 .ring{fill:none;stroke:rgba(209,217,232,.3);stroke-width:.35;stroke-dasharray:1 2.4}
 .spin{transform-origin:50% 50%;animation:spin 70s linear infinite}
 .spin.r{animation-duration:100s;animation-direction:reverse}
@@ -143,7 +142,45 @@ footer{border-top:1px solid var(--line);background:rgba(22,37,89,.7)}
 footer .in{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;font-size:14px;color:var(--ciel)}
 footer img{width:38px;height:48px;object-fit:contain;background:#fff;border-radius:8px;padding:3px;vertical-align:middle;margin-right:10px}
 
-@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr);padding-top:34px}.eco{max-width:400px}nav{display:none}.hero .g-chev{display:none}}
+/* schéma interactif centré */
+.hero .hero-in{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:48px;padding-bottom:56px}
+.intro{max-width:760px;display:flex;flex-direction:column;align-items:center}
+.intro .lead{margin-left:auto;margin-right:auto}
+.intro .search{width:100%}
+.stage{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:28px}
+.eco{position:relative;width:min(640px,100%);aspect-ratio:1;perspective:900px}
+.eco .tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.eco .tilt>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.link{opacity:.4;transition:opacity .3s,stroke-width .3s}
+.link.on{opacity:1;stroke-width:1.1;filter:drop-shadow(0 0 2px var(--fram))}
+.node{background:none;border:0;cursor:pointer}
+.node.on .pa{transform:scale(1.2);box-shadow:0 0 0 5px var(--fram),0 0 44px var(--fram)}
+.node.on .l{background:var(--fram);border-color:var(--fram);color:#fff}
+.eco.has .node:not(.on){opacity:.75}
+.node{transition:opacity .3s}
+.core{cursor:pointer;border:0}
+.core:focus-visible{outline:3px solid var(--rose);outline-offset:6px}
+.panel{width:min(640px,100%);margin-top:6px;padding:22px;border-radius:20px;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;
+  background:rgba(23,66,144,.45);border:1px solid rgba(235,99,160,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 0 40px rgba(235,99,160,.25);animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.panel .pa{width:64px}
+.panel .dom{font-size:13px;font-weight:700;color:var(--rose)}
+.panel h3{margin:2px 0 0;font-size:24px;line-height:1.15}
+.panel p{grid-column:1/-1;margin:0;color:var(--ciel)}
+.panel .act{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.panel .open{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:12px;background:#fff;color:var(--bleu);font-weight:800;text-decoration:none;transition:background .2s,color .2s}
+.panel .open:hover,.panel .open:focus-visible{background:var(--fram);color:#fff;outline:none}
+.panel .open svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4}
+.panel .nav2{margin-left:auto;display:flex;gap:8px}
+.panel .nav2 button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font:700 18px "Kumbh Sans",sans-serif;cursor:pointer}
+.panel .nav2 button:hover,.panel .nav2 button:focus-visible{border-color:var(--fram);outline:none}
+.panel .dots{display:flex;gap:6px}
+.panel .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
+.panel .dots i.on{background:var(--fram);width:22px;border-radius:4px}
+.hint{margin:14px 0 0;font-size:13px;color:#9fb0d6}
+@media(max-width:520px){.panel{padding:18px}.panel h3{font-size:20px}.panel .nav2{margin-left:0}}
+
+@media(max-width:900px){nav{display:none}.hero .g-chev{display:none}}
 @media(max-width:520px){.brand span,.clock{display:none}.node .l{font-size:12px;padding:2px 7px}.search kbd{display:none}.search input{padding-right:16px}.tile{width:100px}.flowbox{padding:22px}.flowbox .g-chev{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -164,8 +201,8 @@ footer img{width:38px;height:48px;object-fit:contain;background:#fff;border-radi
 <main id="top">
   <section class="hero">
     <div class="g g-rond"></div><div class="g g-tri"></div><div class="g g-chev">&lt;</div>
-    <div class="in">
-      <div>
+    <div class="in hero-in">
+      <div class="intro">
         <div class="badge"><i></i>Espace réservé aux salariés ESME</div>
         <h1>Vos outils de travail, <em>en un seul portail</em></h1>
         <p class="lead">Queoval, Eudonet, Conception, ESME AO et le site esme.fr : tous les outils des salariés, accessibles en un clic.</p>
@@ -174,9 +211,12 @@ footer img{width:38px;height:48px;object-fit:contain;background:#fff;border-radi
           <input id="q" type="search" placeholder="Chercher un outil, un usage…" aria-label="Chercher un outil" autocomplete="off">
           <kbd>Ctrl K</kbd>
         </div>
-        <div class="stat"><b id="total">0</b><span>outils ESME réunis dans le portail</span></div>
       </div>
-      <div class="eco" id="eco" aria-label="Écosystème des outils"></div>
+      <div class="stage">
+        <div class="eco" id="eco" role="group" aria-label="Schéma interactif des outils ESME"></div>
+        <div class="panel" id="panel" aria-live="polite"></div>
+        <p class="hint">Survolez ou touchez une pastille pour découvrir l'outil, cliquez à nouveau pour l'ouvrir. Au clavier : flèches puis Entrée.</p>
+      </div>
     </div>
   </section>
 
@@ -245,16 +285,51 @@ $('#nav').innerHTML=OUTILS.map(o=>`<a href="${esc(o.u)}" ${ext} title="Ouvrir ${
 $('#steps').innerHTML=PARCOURS.map(([t,s,id],i)=>{const o=byId(id);return `<a class="step" href="${esc(o.u)}" ${ext}><div class="bar2"></div><span class="n">${i+1}</span><b>${esc(t)}</b><span>${esc(s)}</span><small>Ouvrir ${esc(o.n)} →</small></a>`}).join('');
 $('#year').textContent=new Date().getFullYear();
 
-/* écosystème : le logo au centre, relié en pointillés framboise aux pastilles */
+/* schéma interactif : le logo au centre, relié en pointillés framboise aux pastilles */
 const N=OUTILS.length;
-const pos=OUTILS.map((o,i)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [50+39*Math.cos(a),50+39*Math.sin(a)]});
-$('#eco').innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">
-  <g class="spin"><circle class="ring" cx="50" cy="50" r="39"/></g>
-  <g class="spin r"><circle class="ring" cx="50" cy="50" r="48" style="stroke-dasharray:.6 3"/><circle class="ring" cx="50" cy="50" r="28" style="stroke-dasharray:.4 2"/></g>
-  ${pos.map(([x,y],i)=>`<line class="link" x1="50" y1="50" x2="${x}" y2="${y}"/><circle class="dotm" r=".9"><animateMotion dur="${2.4+i*.4}s" repeatCount="indefinite" path="M50,50 L${x},${y}"/></circle>`).join('')}
+const pos=OUTILS.map((o,i)=>{const a=-Math.PI/2+i*2*Math.PI/N;return [50+38*Math.cos(a),50+38*Math.sin(a)]});
+const eco=$('#eco');
+eco.innerHTML=`<div class="tilt"><svg viewBox="0 0 100 100" aria-hidden="true">
+  <g class="spin"><circle class="ring" cx="50" cy="50" r="38"/></g>
+  <g class="spin r"><circle class="ring" cx="50" cy="50" r="48" style="stroke-dasharray:.6 3"/><circle class="ring" cx="50" cy="50" r="27" style="stroke-dasharray:.4 2"/></g>
+  ${pos.map(([x,y],i)=>`<line class="link" data-i="${i}" x1="50" y1="50" x2="${x}" y2="${y}"/><circle class="dotm" r=".9"><animateMotion dur="${2.4+i*.4}s" repeatCount="indefinite" path="M50,50 L${x},${y}"/></circle>`).join('')}
 </svg>
-<div class="core"><img src="logo-esme-exed.png" alt="ESME Executive Education"></div>
-${OUTILS.map((o,i)=>`<a class="node" href="${esc(o.u)}" ${ext} style="left:${pos[i][0]}%;top:${pos[i][1]}%" aria-label="Ouvrir ${esc(o.n)}"><span class="pa">${pic(o)}</span><span class="l">${esc(o.nom)}</span></a>`).join('')}`;
+<button class="core" type="button" aria-label="Outil suivant"><img src="logo-esme-exed.png" alt="ESME Executive Education"></button>
+${OUTILS.map((o,i)=>`<a class="node" data-i="${i}" href="${esc(o.u)}" ${ext} style="left:${pos[i][0]}%;top:${pos[i][1]}%" aria-label="${esc(o.n)} : ${esc(o.dom)}"><span class="pa">${pic(o)}</span><span class="l">${esc(o.nom)}</span></a>`).join('')}</div>`;
+const nodes=[...eco.querySelectorAll('.node')],links=[...eco.querySelectorAll('.link')];
+let sel=-1,auto=!still,timer=null,pre=-1,pt='';
+function setSel(i,user){
+  if(user)stopAuto();
+  sel=(i+N)%N;const o=OUTILS[sel];
+  eco.classList.add('has');
+  nodes.forEach((n,k)=>n.classList.toggle('on',k===sel));
+  links.forEach((l,k)=>l.classList.toggle('on',k===sel));
+  $('#panel').innerHTML=`<span class="pa">${pic(o)}</span>
+    <div><div class="dom">${esc(o.dom)}</div><h3>${esc(o.n)}</h3></div>
+    <p>${esc(o.d)}</p>
+    <div class="act"><a class="open" href="${esc(o.u)}" ${ext}>Ouvrir ${esc(o.n)}<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="dots">${OUTILS.map((x,k)=>`<i class="${k===sel?'on':''}"></i>`).join('')}</span>
+      <span class="nav2"><button type="button" data-d="-1" aria-label="Outil précédent">‹</button><button type="button" data-d="1" aria-label="Outil suivant">›</button></span></div>`;
+  $('#panel').style.animation='none';void $('#panel').offsetWidth;$('#panel').style.animation='';
+}
+function stopAuto(){auto=false;clearInterval(timer)}
+nodes.forEach((n,i)=>{
+  n.addEventListener('mouseenter',()=>setSel(i,true));
+  n.addEventListener('focus',()=>setSel(i,true));
+  n.addEventListener('pointerdown',e=>{pre=sel;pt=e.pointerType});
+  n.addEventListener('click',e=>{const was=pt?pre:sel;if(pt!=='mouse'&&was!==i){e.preventDefault();setSel(i,true)}pt=''});
+});
+eco.querySelector('.core').addEventListener('click',()=>setSel(sel+1,true));
+$('#panel').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)setSel(sel+ +b.dataset.d,true)});
+eco.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const d=/Right|Down/.test(e.key)?1:-1;setSel(sel+d,true);nodes[sel].focus()}});
+/* inclinaison 3D qui suit la souris */
+const tilt=eco.querySelector('.tilt');
+if(!still&&matchMedia('(hover:hover)').matches){
+  eco.addEventListener('mousemove',e=>{const r=eco.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
+  eco.addEventListener('mouseleave',()=>{tilt.style.transform=''});
+}
+setSel(0);
+if(auto)timer=setInterval(()=>{if(auto)setSel(sel+1)},3500);
 
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const hl=s=>{const e=esc(s);if(!terme.trim())return e;const t=esc(terme.trim()).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp(t,'gi'),m=>`<mark>${m}</mark>`)};
@@ -276,8 +351,6 @@ $('#q').addEventListener('input',e=>{terme=e.target.value;render()});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#q').focus()}if(e.key==='Escape'&&document.activeElement===$('#q')){$('#q').value='';terme='';render()}});
 render();
 
-/* compteur */
-{const el=$('#total'),n=OUTILS.length;if(still)el.textContent=n;else{let k=0;const st=()=>{k++;el.textContent=Math.round(n*Math.min(1,k/30));if(k<30)requestAnimationFrame(st)};st()}}
 
 /* horloge */
 const tick=()=>{$('#clock').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};tick();setInterval(tick,1000);
