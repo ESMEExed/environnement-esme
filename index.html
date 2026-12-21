@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Environnement ESME</title>
-<meta name="claude:search" content="Portail interne futuriste pour les salariés d'ESME Executive Education, à la charte ESME, qui rassemble leurs outils de travail : ERP Queoval, CRM Eudonet, outil de conception pédagogique, ESME AO pour les appels d'offres et site esme.fr. Au centre, un schéma interactif en orbite présente chaque outil au survol ou au toucher, avec une fiche et un bouton pour l'ouvrir ; le menu et des cartes en verre ouvrent aussi les outils. Fond bleu ESME et marine, réseau de particules animé, grille en perspective et formes framboise.">
+<meta name="claude:search" content="Portail interne futuriste pour les salariés d'ESME Executive Education, à la charte ESME, qui rassemble leurs outils de travail : ERP Queoval, CRM Eudonet, outil de conception pédagogique, ESME AO pour les appels d'offres et site internet. Au centre, un schéma interactif en orbite présente chaque outil au survol ou au toucher, avec une fiche et un bouton pour l'ouvrir ; le menu et des cartes en verre ouvrent aussi les outils. Fond bleu ESME et marine, réseau de particules animé, grille en perspective et formes framboise.">
 <link rel="icon" href="logo-esme-exed.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -205,7 +205,7 @@ footer img{width:38px;height:48px;object-fit:contain;background:#fff;border-radi
       <div class="intro">
         <div class="badge"><i></i>Espace réservé aux salariés ESME</div>
         <h1>Vos outils de travail, <em>en un seul portail</em></h1>
-        <p class="lead">Queoval, Eudonet, Conception, ESME AO et le site esme.fr : tous les outils des salariés, accessibles en un clic.</p>
+        <p class="lead">Queoval, Eudonet, Conception, ESME AO et le site internet : tous les outils des salariés, accessibles en un clic.</p>
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="q" type="search" placeholder="Chercher un outil, un usage…" aria-label="Chercher un outil" autocomplete="off">
@@ -261,11 +261,11 @@ const OUTILS = [
    ic:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path class="f" d="M22 9v6"/>'},
   {id:'ao', dom:'Réponse aux appels d\'offres', nom:'Appels d\'offres', n:'ESME AO', d:'Analyse des appels d\'offres, rédaction assistée des mémoires techniques et visuels à la charte.', t:['Mémoire','IA'], u:'https://esme-ao-esme-exed.vercel.app/',
    ic:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path class="f" d="M8 13h8M8 17h5"/>'},
-  {id:'web', dom:'Site internet', nom:'Site web', n:'Site ESME Executive Education', d:'Catalogue des formations, pages programmes et formulaires de contact sur esme.fr.', t:['Catalogue','Vitrine'], u:'https://www.esme.fr/executive-education/',
+  {id:'web', dom:'Site internet', nom:'Site web', n:'Site ESME Executive Education', d:'Catalogue des formations, pages programmes et formulaires de contact.', t:['Catalogue','Vitrine'], u:'https://esme-formation.vercel.app/',
    ic:'<circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/><path class="f" d="M3 12h18"/>'}
 ];
 const PARCOURS = [
-  ['Attirer','Le site esme.fr présente notre offre.','web'],
+  ['Attirer','Le site internet présente notre offre.','web'],
   ['Convaincre','Eudonet suit prospects et entreprises clientes.','crm'],
   ['Répondre','ESME AO monte les réponses aux appels d\'offres.','ao'],
   ['Concevoir','L\'outil Conception construit le parcours.','peda'],
