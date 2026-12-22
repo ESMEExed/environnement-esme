@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Environnement ESME</title>
-<meta name="claude:search" content="Portail interne futuriste pour les salariés d'ESME Executive Education, à la charte ESME, qui rassemble leurs outils de travail : ERP Queoval, CRM Eudonet, outil de conception pédagogique, ESME AO pour les appels d'offres et site internet. Au centre, un logo ESME dans un rond lumineux et un schéma interactif en orbite présente chaque outil au survol ou au toucher, avec une fiche et un bouton pour l'ouvrir ; le menu et des cartes en verre ouvrent aussi les outils. Fond bleu ESME et marine avec aurores animées, réseau de particules, grille en perspective, balayage radar, halo qui suit la souris et formes framboise.">
+<meta name="claude:search" content="Portail interne futuriste pour les salariés d'ESME Executive Education, à la charte ESME, qui rassemble leurs outils de travail : ERP Queoval, CRM Twenty, outil de conception pédagogique, ESME AO pour les appels d'offres et site internet. Au centre, un logo ESME dans un rond lumineux et un schéma interactif en orbite présente chaque outil au survol ou au toucher, avec une fiche et un bouton pour l'ouvrir ; le menu et des cartes en verre ouvrent aussi les outils. Fond bleu ESME et marine avec aurores animées, réseau de particules, grille en perspective, balayage radar, halo qui suit la souris et formes framboise.">
 <link rel="icon" href="logo-esme-exed.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -242,7 +242,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
       <div class="intro">
         <div class="badge"><i></i>Espace réservé aux salariés ESME</div>
         <h1>Vos outils de travail, <em>en un seul portail</em></h1>
-        <p class="lead">Queoval, Eudonet, Conception, ESME AO et le site internet : tous les outils des salariés, accessibles en un clic.</p>
+        <p class="lead">Queoval, Twenty, Conception, ESME AO et le site internet : tous les outils des salariés, accessibles en un clic.</p>
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="q" type="search" placeholder="Chercher un outil, un usage…" aria-label="Chercher un outil" autocomplete="off">
@@ -292,7 +292,7 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 const OUTILS = [
   {id:'erp', dom:'ERP & gestion', nom:'ERP', n:'Queoval', d:'Dossiers stagiaires, conventions de formation, facturation et suivi financier.', t:['Facturation','Conventions','Finance'], u:'https://applimetier.com/login/#/login-queoval',
    ic:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/><path class="f" d="M12 13h5M12 16h3"/>'},
-  {id:'crm', dom:'CRM & relation client', nom:'CRM', n:'Eudonet', d:'Fiches entreprises et contacts, opportunités B2B, pipeline commercial et historique des échanges.', t:['Pipeline','B2B','Leads'], u:'https://cloud3.eudonet.com/app/',
+  {id:'crm', dom:'CRM & relation client', nom:'CRM', n:'Twenty', d:'Fiches entreprises et contacts, opportunités B2B, pipeline commercial et historique des échanges.', t:['Pipeline','B2B','Leads'], u:'https://esme-executive-education.twenty.com/getting-started',
    ic:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path class="f" d="M16 4.5a3.2 3.2 0 0 1 0 6.4M18 14c2 .7 3 2.8 3 6"/>'},
   {id:'peda', dom:'Conception pédagogique', nom:'Pédagogie', n:'Conception', d:'Référentiels de compétences, objectifs, scénarios et syllabus des programmes.', t:['Syllabus','Compétences'], u:'https://conception-p-dagogique.vercel.app/',
    ic:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path class="f" d="M22 9v6"/>'},
@@ -303,7 +303,7 @@ const OUTILS = [
 ];
 const PARCOURS = [
   ['Attirer','Le site internet présente notre offre.','web'],
-  ['Convaincre','Eudonet suit prospects et entreprises clientes.','crm'],
+  ['Convaincre','Twenty suit prospects et entreprises clientes.','crm'],
   ['Répondre','ESME AO monte les réponses aux appels d\'offres.','ao'],
   ['Concevoir','L\'outil Conception construit le parcours.','peda'],
   ['Gérer','Queoval contractualise, planifie et facture.','erp']
